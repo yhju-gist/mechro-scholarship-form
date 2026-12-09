@@ -1486,7 +1486,7 @@ const RAW = (() => {
       if (!tot || !['일치',''].includes(js)) F.push([\`JCR 확인 필요 (\${js || '미검색'})\`, s(r['저널명(학생)']), s(r['JCR정식명']) || 'JCR에서 찾지 못함']);
       else if (!js) F.push(['JCR 조회 결과 상태 미기재', '', s(r['JCR정식명'])]);
       const acc = asDate(r['Accept일']), accAi = asDate(r['Accept일(AI)']);
-      if (acc && accAi && acc !== accAi) F.push(['Accept일 불일치 (학생 입력 ≠ 증빙)', acc, accAi]);
+      /* 학생은 게재일 또는 Accept일을 넣을 수 있으므로(입력 안내), 두 날짜가 달라도 둘 다 실적인정 기간 안이면 표시하지 않음 — 기간 밖이면 아래 줄에서 표시 */
       [['학생 입력', acc], ['증빙', accAi !== acc ? accAi : null]].forEach(([lb, d]) => {
         if (d && dFrom && dTo && !(dFrom <= d && d <= dTo)) F.push([\`Accept일이 실적인정 기간 밖 (\${lb})\`, d, \`\${dFrom}~\${dTo}\`]); });
       const k = doiKey(r['DOI'], r['논문제목']);
